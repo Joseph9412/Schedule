@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>강사 배정 및 신청 관리 - 원어민 강사 배정 시스템</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Pretendard', sans-serif; padding: 20px; background-color: #f8f9fa; }
+
+    #head_bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background-color: #2c3e50; color: #fff; padding: 15px 25px;
+      border-radius: 8px; margin-bottom: 20px;
+    }
+    .role_tag { background: #e74c3c; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 14px; }
+    .role_tag.user { background: #27ae60; }
+
+    .sub_title { font-size: 18px; font-weight: bold; margin: 20px 0 10px 0; color: #2c3e50; }
+
+    table {
+      width: 100%; border-collapse: collapse; background: #fff;
+      margin-bottom: 20px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    th, td { border: 1px solid #e9ecef; padding: 12px; font-size: 14px; }
+    th { background-color: #f1f3f5; color: #495057; }
+
+    .btn_action {
+      padding: 6px 14px; border: none; border-radius: 4px;
+      cursor: pointer; font-weight: bold; font-size: 13px;
+    }
+    .btn_apply { background-color: #3498db; color: white; }
+    .btn_approve { background-color: #27ae60; color: white; }
+    .btn_cancel { background-color: #e74c3c; color: white; }
+
+    .status_badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+    .status_pending { background-color: #ffeaa7; color: #d63031; }
+    .status_approved { background-color: #55efc4; color: #00b894; }
+  </style>
+
+  <script>
+    // URL에서 권한(role) 파라미터 확인 (admin 또는 user)
+    const urlParams = new URLSearchParams(window.location.search);
+    const role = urlParams.get('role') || 'user';
+
+    $(document).ready(function() {
+      // 권한별 UI 제어
+      if (role === 'admin') {
+        $("#role_badge").text("관리자 모드 (Admin)").removeClass("user");
+        $("#admin_panel").show();
+      } else {
+        $("#role_badge").text("어린이집 원장님 모드").addClass("user");
+        $("#admin_panel").hide();
+      }
+
+      // 강사 신청 (원장님 기능)
+      $(document).on("click", ".btn_apply", function() {
+        var tr = $(this).closest("tr");
+        var name = tr.find(".teacher_name").text();
+        var time = tr.find(".work_time").text();
+
+        var newRow = `
+          <tr>
+            <td>햇살어린이집</td>
+            <td>${name}</td>
+            <td>${time}</td>
+            <td><span class="status_badge status_pending">배정 대기중</span></td>
+            <td>
+              ${role === 'admin' ? 
+                '<button class="btn_action btn_approve">승인하기</button>' : 
+                '<button class="btn_action btn_cancel">신청취소</button>'}
+            </td>
+          </tr>
+        `;
+
+        $("#request_list tbody").append(newRow);
+        alert(name + " 강사 파견 신청이 접수되었습니다.");
+      });
+
+      // 배정 승인 (관리자 전용 기능)
+      $(document).on("click", ".btn_approve", function() {
+        var tr = $(this).closest("tr");
+        tr.find(".status_badge")
+          .removeClass("status_pending")
+          .addClass("status_approved")
+          .text("배정 완료");
+        $(this).replaceWith("<b style='color:#00b894;'>승인완료</b>");
+        alert("원어민 강사 배정이 승인되었습니다.");
+      });
+
+      // 신청 취소
+      $(document).on("click", ".btn_cancel", function() {
+        $(this).closest("tr").remove();
+        alert("신청이 취소되었습니다.");
+      });
+    });
+  </script>
+</head>
+<body>
+
+  <!-- 헤더 정보 -->
+  <div id="head_bar">
+    <h2>원어민 강사 파견 & 배정 관리</h2>
+    <div>
+      <span id="role_badge" class="role_tag">접속 권한</span>
+      <button onclick="location.href='index.html'" style="margin-left: 10px; padding: 4px 8px; cursor:pointer;">로그아웃</button>
+    </div>
+  </div>
+
+  <!-- 파견 가능 원어민 강사 목록 -->
+  <div class="sub_title">파견 가능 원어민 강사 프로필</div>
+  <table>
+    <thead>
+      <tr>
+        <th>강사명</th>
+        <th>국적</th>
+        <th>지원 가능 연령</th>
+        <th>파견 가능 시간대</th>
+        <th>신청하기</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="teacher_name">John Smith</td>
+        <td>미국</td>
+        <td>5세 ~ 7세 (유아반)</td>
+        <td class="work_time">월/수 10:00 - 12:00</td>
+        <td><button class="btn_action btn_apply">파견 신청</button></td>
+      </tr>
+      <tr>
+        <td class="teacher_name">Emma Watson</td>
+        <td>영국</td>
+        <td>3세 ~ 4세 (영아반)</td>
+        <td class="work_time">화/목 10:30 - 11:30</td>
+        <td><button class="btn_action btn_apply">파견 신청</button></td>
+      </tr>
+      <tr>
+        <td class="teacher_name">Michael Jordan</td>
+        <td>캐나다</td>
+        <td>전 연령 통합반</td>
+        <td class="work_time">금 13:00 - 15:00</td>
+        <td><button class="btn_action btn_apply">파견 신청</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 현황 및 관리자 승인 영역 -->
+  <div class="sub_title">어린이집 강사 배정/신청 현황 목록</div>
+  <table id="request_list">
+    <thead>
+      <tr>
+        <th>어린이집명</th>
+        <th>신청 강사명</th>
+        <th>파견 시간대</th>
+        <th>진행 상태</th>
+        <th>관리/상태</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 신청 내역이 동적으로 쌓입니다 -->
+    </tbody>
+  </table>
+
+</body>
+</html>

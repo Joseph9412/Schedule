@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>어린이집 등록 - 원어민 강사 배정 시스템</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #f4f7f6; font-family: sans-serif; padding: 40px 0; }
+
+    #header {
+      width: 400px; height: 50px; line-height: 50px; text-align: center;
+      background-color: #2c3e50; color: #fff; font-size: 20px; font-weight: bold;
+      margin: 0 auto 20px auto; border-radius: 8px;
+    }
+
+    #form_box {
+      width: 400px; margin: 0 auto; background: #fff; padding: 30px;
+      border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .form_item { margin-bottom: 18px; }
+    .form_item label { font-size: 14px; font-weight: bold; margin-bottom: 6px; display: block; color: #333; }
+    .form_item input, .form_item select {
+      width: 100%; height: 42px; border: 1px solid #dcdfe6; padding: 0 10px; border-radius: 4px;
+    }
+
+    .btn_submit {
+      width: 100%; height: 48px; background-color: #27ae60; color: #fff;
+      border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer;
+    }
+  </style>
+  <script>
+    function registerDaycare() {
+      var name = document.getElementById("dc_name").value.trim();
+      var phone = document.getElementById("dc_phone").value.trim();
+      var pw = document.getElementById("pw").value;
+
+      if (name === "") { alert("어린이집명을 입력해주세요."); return; }
+      if (phone === "") { alert("연락처를 입력해주세요."); return; }
+      if (pw === "") { alert("비밀번호를 입력해주세요."); return; }
+
+      alert("[" + name + "] 등록 신청이 완료되었습니다. 로그인 페이지로 이동합니다.");
+      location.href = 'index.html';
+    }
+  </script>
+</head>
+<body>
+
+  <div id="header">어린이집 회원가입</div>
+
+  <div id="form_box">
+    <div class="form_item">
+      <label>어린이집명</label>
+      <input type="text" id="dc_name" placeholder="예: 햇살어린이집">
+    </div>
+    <div class="form_item">
+      <label>지역 (구/동)</label>
+      <input type="text" id="dc_region" placeholder="예: 서울시 강남구">
+    </div>
+    <div class="form_item">
+      <label>원장님/담당자 연락처</label>
+      <input type="text" id="dc_phone" placeholder="010-0000-0000">
+    </div>
+    <div class="form_item">
+      <label>비밀번호</label>
+      <input type="password" id="pw" placeholder="비밀번호">
+    </div>
+    <div class="form_item">
+      <label>희망 강사 국적</label>
+      <select id="pref_nat">
+        <option value=" 상관없음">상관없음</option>
+        <option value="미국/캐나다">미국/캐나다</option>
+        <option value="영국/호주">영국/호주</option>
+      </select>
+    </div>
+
+    <button type="button" class="btn_submit" onclick="registerDaycare()">가입 신청</button>
+  </div>
+
+</body>
+</html>
